@@ -1,0 +1,134 @@
+.function {
+  padding-top: 170px;
+
+  @include on-mobile {
+    padding-top: 110px;
+  }
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 62px;
+
+    &-top {
+      @include on-tablet {
+        display: none;
+      }
+    }
+
+    &-bottom {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      @include on-tablet {
+        flex-wrap: wrap;
+      }
+
+      @include on-mobile {
+        justify-content: start;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    gap: clamp(24px, 5.8vw, 84px);
+    align-items: center;
+    justify-content: center;
+
+    list-style: none;
+  }
+
+  &__link {
+    font-family: Inter, Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    font-style: Regular;
+    line-height: 20px;
+    color: #333;
+    text-align: center;
+    text-decoration: none;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+    display: inline-block;
+    transition: all 0.4s linear;
+    &:hover {
+      color: #131313;
+      transform: scale(1.05);
+    }
+  }
+
+  &__span {
+    font-weight: 700;
+    color: #131313;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 276px;
+
+    &-title {
+      max-width: 276px;
+      min-height: 56px;
+      margin-top: 30px;
+
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      font-style: Bold;
+      line-height: 28px;
+      color: #333;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0%;
+      vertical-align: middle;
+    }
+
+    &-text {
+      max-width: 100%;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      font-weight: 400;
+      font-style: Regular;
+      line-height: 21px;
+      color: #7c7c7c;
+      text-align: center;
+      letter-spacing: 0%;
+      vertical-align: middle;
+    }
+    &-2 {
+      @include on-mobile {
+        display: none;
+      }
+    }
+    &-3 {
+      @include on-mobile {
+        display: none;
+      }
+    }
+    &-4 {
+      @include on-mobile {
+        display: none;
+      }
+    }
+
+    @include on-tablet {
+      flex-basis: calc(50% - 16px);
+      max-width: 340px;
+    }
+
+    @include on-mobile {
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+  }
+}

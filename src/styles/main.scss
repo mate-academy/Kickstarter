@@ -1,7 +1,70 @@
 @import 'utils';
 @import 'fonts';
 @import 'typography';
+@import 'header';
+@import 'first';
+@import 'function';
+@import 'meet';
+@import 'pluse';
+@import 'martin';
+@import 'features';
+@import 'question';
+@import 'footer';
+@import 'aside';
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: $c-gray;
+  margin: 0;
+  background: #f7f7f7;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding-inline: clamp(24px, 6vw, 64px);
+  }
+}
+
+@media (max-width: 440px) {
+  .container {
+    padding-inline: 20px;
+  }
+}
+
+.container {
+  box-sizing: border-box;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: 30px clamp(20px, 8.55vw, 123px);
+
+  @include on-tablet {
+    padding: 29px 34px;
+  }
+
+  @include on-mobile {
+    padding: 29px 20px;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+.main-text {
+  margin: 0;
+
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: Regular;
+  line-height: 24px;
+  color: #333;
+  letter-spacing: 0%;
+  vertical-align: middle;
 }
