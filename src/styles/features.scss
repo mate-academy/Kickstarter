@@ -19,11 +19,21 @@
       gap: 0;
     }
 
+    @include on-tablet-wide {
+      width: 100%;
+      flex-direction: column;
+      gap: 0;
+    }
+
     &-right {
       padding-top: 60px;
 
       @include on-tablet {
         padding: 0;
+      }
+
+      @include on-tablet-wide {
+        padding: 0 clamp(30px, 10vw, 90px);
       }
     }
 
@@ -38,6 +48,10 @@
       @include on-mobile {
         padding-top: 20px;
         padding-left: 30px;
+      }
+
+      @include on-tablet-wide {
+        padding: 40px clamp(30px, 10vw, 90px) 0;
       }
     }
 
@@ -56,6 +70,11 @@
         @include on-tablet {
           font-size: 18px;
           line-height: 22px;
+        }
+
+        @include on-tablet-wide {
+          font-size: 24px;
+          line-height: 30px;
         }
       }
 
@@ -83,6 +102,12 @@
 
         @include on-tablet {
           max-width: 240px;
+          font-size: 14px;
+          line-height: 21px;
+        }
+
+        @include on-tablet-wide {
+          max-width: 320px;
           font-size: 14px;
           line-height: 21px;
         }
@@ -149,6 +174,11 @@
         max-width: 335px;
         height: auto;
       }
+
+      @include on-tablet-wide {
+        width: min(100%, 435px);
+        height: auto;
+      }
     }
 
     @include on-mobile {
@@ -180,3 +210,4 @@
     }
   }
 }
+
