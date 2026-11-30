@@ -11,13 +11,13 @@
     }
 
     @include on-mobile {
-      flex-direction: column;
+      flex-direction: column-reverse;
     }
 
     &-text {
       &-label {
         font-family: Inter, Arial, Helvetica, sans-serif;
-        font-size: 62px;
+        font-size: clamp(40px, 4.3vw, 62px);
         font-weight: 700;
         font-style: Bold;
         line-height: 78px;
@@ -27,7 +27,6 @@
         vertical-align: middle;
 
         @include on-tablet {
-          margin-bottom: 30px;
           font-size: 48px;
           line-height: 62px;
         }
@@ -41,19 +40,19 @@
   }
 
   &__image {
-    width: min(57vw, 816px);
+    width: min(57%, 816px);
     height: auto;
 
     @include on-tablet {
       box-sizing: border-box;
-      width: 400px;
-      height: 317px;
+      width: min(100%, 400px);
+      height: auto;
     }
 
     @include on-mobile {
       box-sizing: border-box;
       width: 100%;
-      max-width: 320px;
+      max-width: 100%;
       height: auto;
     }
   }

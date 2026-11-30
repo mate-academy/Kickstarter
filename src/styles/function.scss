@@ -20,6 +20,7 @@
       gap: 30px;
       align-items: flex-start;
       justify-content: center;
+      flex-wrap: wrap;
 
       @include on-tablet {
         flex-wrap: wrap;
@@ -33,7 +34,7 @@
 
   &__list {
     display: flex;
-    gap: 84px;
+    gap: clamp(24px, 5.8vw, 84px);
     align-items: center;
     justify-content: center;
 
@@ -72,6 +73,9 @@
     justify-content: center;
 
     box-sizing: border-box;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 276px;
 
     &-title {
       max-width: 276px;
@@ -91,6 +95,7 @@
     }
 
     &-text {
+      max-width: 100%;
       font-family: Inter, Arial, Helvetica, sans-serif;
       font-weight: 400;
       font-style: Regular;
@@ -114,6 +119,16 @@
       @include on-mobile {
         display: none;
       }
+    }
+
+    @include on-tablet {
+      flex-basis: calc(50% - 16px);
+      max-width: 340px;
+    }
+
+    @include on-mobile {
+      flex-basis: 100%;
+      max-width: 100%;
     }
   }
 }

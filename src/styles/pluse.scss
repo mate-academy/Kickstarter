@@ -11,20 +11,27 @@
   &__card {
     display: flex;
     gap: 20px;
+    align-items: center;
     &-image-container {
       align-items: flex-start;
-      width: 582px;
-      height: 388px;
+      flex: 1 1 50%;
+      min-width: 0;
+      height: auto;
+      aspect-ratio: 3 / 2;
 
       @include on-tablet {
-        width: 360px;
-        height: 415px;
+        flex: 0 1 48%;
+        width: 48%;
+        height: auto;
+        aspect-ratio: 0.87;
       }
 
       @include on-mobile {
         order: 1;
-        width: 259px;
-        height: 212px;
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        aspect-ratio: 1.22;
         margin-bottom: 20px;
       }
     }
@@ -35,8 +42,8 @@
       object-fit: cover;
 
       @include on-mobile {
-        width: 259px;
-        height: 212px;
+        width: 100%;
+        height: 100%;
       }
     }
     &-label {
@@ -70,7 +77,9 @@
       }
     }
     &-content {
-      width: 582px;
+      flex: 1 1 50%;
+      min-width: 0;
+      width: auto;
 
       @include on-mobile {
         display: contents;
@@ -78,7 +87,7 @@
     }
     &-description {
       width: 100%;
-      margin-bottom: 60px;
+      margin: 0 0 60px;
 
       font-family: Inter, Arial, Helvetica, sans-serif;
       font-size: 16px;
@@ -90,13 +99,14 @@
       vertical-align: middle;
 
       @include on-tablet {
-        max-width: 340px;
+        max-width: 100%;
+        margin-bottom: 32px;
       }
 
       @include on-mobile {
         order: 2;
 
-        max-width: 260px;
+        max-width: 100%;
         margin-top: 0;
         margin-bottom: 30px;
 

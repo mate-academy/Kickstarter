@@ -6,7 +6,7 @@
   }
   &__content {
     display: flex;
-    gap: 132px;
+    gap: clamp(32px, 9vw, 132px);
     box-sizing: border-box;
     background-color: #d6ecec;
 
@@ -27,6 +27,8 @@
 
     &-right {
       padding-top: 60px;
+      flex: 1 1 50%;
+      min-width: 0;
 
       @include on-tablet {
         padding: 0;
@@ -40,6 +42,8 @@
     &-left {
       padding-top: 60px;
       padding-left: 102px;
+      flex: 1 1 50%;
+      min-width: 0;
 
       @include on-tablet {
         padding-left: 90px;
@@ -161,12 +165,12 @@
 
     &-image {
       display: block;
-      width: 582px;
-      height: 302px;
+      width: min(100%, 582px);
+      height: auto;
 
       @include on-tablet {
-        width: 435px;
-        height: 226px;
+        width: min(100%, 435px);
+        height: auto;
       }
 
       @include on-mobile {
