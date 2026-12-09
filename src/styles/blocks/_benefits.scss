@@ -1,0 +1,92 @@
+.benefits {
+  &__container {
+    @extend %container;
+
+    padding-top: 32px;
+    padding-bottom: 48px;
+
+    @include on-desktop {
+      padding-top: 40px;
+      padding-bottom: 80px;
+    }
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-desktop {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      margin-bottom: 60px;
+    }
+  }
+
+  &__nav-link {
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 21px;
+    text-transform: uppercase;
+
+    @include hover(color, $c-main);
+
+    &--active {
+      font-weight: 700;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+
+    @include on-tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 48px 32px;
+    }
+
+    @include on-desktop {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  &__icon {
+    cursor: pointer;
+
+    width: auto;
+    height: 47px;
+    margin-bottom: 24px;
+
+    transition: transform $transition;
+
+    &:hover {
+      transform: scale(1.2) rotate(-8deg);
+    }
+  }
+
+  &__title {
+    margin-bottom: 16px;
+  }
+
+  &__text {
+    max-width: 240px;
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 21px;
+    color: $c-gray-dark;
+  }
+}

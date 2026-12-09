@@ -1,0 +1,74 @@
+.presentation {
+  &__container {
+    @extend %container;
+
+    padding-top: 24px;
+    padding-bottom: 48px;
+
+    @include on-desktop {
+      padding-top: 40px;
+      padding-bottom: 80px;
+    }
+  }
+
+  &__media {
+    position: relative;
+    max-width: 846px;
+    margin: 0 auto;
+  }
+
+  &__image {
+    width: 100%;
+    mix-blend-mode: darken;
+  }
+
+  &__play {
+    cursor: pointer;
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    color: $c-white;
+
+    background: $c-main;
+
+    transition:
+      transform $transition,
+      background-color $transition;
+
+    &:hover {
+      transform: translate(-50%, -50%) scale(1.15);
+      background: $c-main-dark;
+    }
+
+    @include on-desktop {
+      width: 80px;
+      height: 80px;
+    }
+  }
+
+  &__play-icon {
+    width: 40%;
+    height: 40%;
+    margin-left: 6%;
+  }
+
+  &__video {
+    display: block;
+    aspect-ratio: 846 / 520;
+    width: 100%;
+    border: none;
+  }
+}

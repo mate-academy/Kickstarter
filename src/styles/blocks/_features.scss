@@ -1,0 +1,97 @@
+.features {
+  &__container {
+    @extend %container;
+
+    padding-top: 24px;
+    padding-bottom: 40px;
+
+    @include on-desktop {
+      padding-top: 50px;
+      padding-bottom: 80px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 24px;
+
+    @include on-desktop {
+      margin-bottom: 0;
+    }
+  }
+
+  &__panel {
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+
+    padding: 32px 24px 0;
+
+    background: $c-main-light;
+
+    @include on-tablet {
+      padding: 48px 48px 0;
+    }
+
+    @include on-desktop {
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 90px;
+      margin-top: 40px;
+      padding: 60px 103px 0;
+    }
+  }
+
+  &__group {
+    &--connectivity {
+      @include on-desktop {
+        grid-area: 1 / 1;
+      }
+    }
+
+    &--sound {
+      @include on-desktop {
+        grid-area: 2 / 1;
+      }
+    }
+
+    &--app {
+      @include on-desktop {
+        grid-area: 1 / 2;
+      }
+    }
+  }
+
+  &__name {
+    margin-bottom: 20px;
+    color: $c-main-dark;
+
+    @include on-desktop {
+      margin-bottom: 24px;
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0 0 0 20px;
+  }
+
+  &__item {
+    margin-bottom: 6px;
+    line-height: 24px;
+  }
+
+  &__image {
+    align-self: end;
+
+    width: 100%;
+    max-width: 548px;
+    margin: 0 auto;
+
+    mix-blend-mode: darken;
+
+    @include on-desktop {
+      grid-area: 2 / 2;
+      margin: 0;
+    }
+  }
+}
