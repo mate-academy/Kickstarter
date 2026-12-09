@@ -1,0 +1,76 @@
+.menu {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+
+  display: none;
+
+  background: $c-white-gray;
+
+  &--open {
+    display: block;
+  }
+
+  @include on-desktop {
+    display: none;
+  }
+
+  &__top {
+    @extend %container;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  &__close {
+    cursor: pointer;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+
+    font-size: 28px;
+    line-height: 24px;
+    color: $c-black;
+
+    background: none;
+
+    @include hover(opacity, 0.6);
+  }
+
+  &__list {
+    @extend %container;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    margin: 0;
+    padding-top: 32px;
+
+    list-style: none;
+  }
+
+  &__link {
+    cursor: pointer;
+
+    font-size: 20px;
+    line-height: 30px;
+    color: $c-gray-dark;
+    text-transform: uppercase;
+
+    @include hover(color, $c-main);
+
+    &--active {
+      font-weight: 700;
+      color: $c-black;
+    }
+  }
+}
+
+.page--with-menu {
+  overflow: hidden;
+}

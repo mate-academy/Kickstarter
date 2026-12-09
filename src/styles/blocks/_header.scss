@@ -1,0 +1,153 @@
+.header {
+  background: $c-white-gray;
+
+  &__container {
+    @extend %container;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+
+    @include on-desktop {
+      height: 100px;
+    }
+  }
+
+  &__right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    @include on-desktop {
+      gap: 40px;
+    }
+  }
+
+  &__nav {
+    display: none;
+
+    @include on-desktop {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+  }
+
+  &__link {
+    cursor: pointer;
+
+    font-size: 14px;
+    line-height: 21px;
+    color: $c-gray-dark;
+    text-transform: uppercase;
+
+    @include hover(color, $c-main);
+  }
+
+  &__lang {
+    font-size: 14px;
+    line-height: 21px;
+    color: $c-gray-light;
+  }
+
+  &__lang-link {
+    cursor: pointer;
+    color: $c-black;
+
+    @include hover(color, $c-main);
+
+    &--active {
+      color: $c-black;
+    }
+
+    &--inactive {
+      color: $c-gray-light;
+    }
+  }
+
+  &__burger {
+    cursor: pointer;
+
+    display: block;
+
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+
+    background: none;
+
+    @include hover(opacity, 0.6);
+
+    @include on-desktop {
+      display: none;
+    }
+  }
+}
+
+.logo {
+  cursor: pointer;
+
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+
+  transition: transform $transition;
+
+  @include on-tablet {
+    font-size: 18px;
+    letter-spacing: 0.12em;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 20px;
+  }
+}
+
+.button {
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 72px;
+  height: 40px;
+  border: none;
+
+  @include on-tablet {
+    width: 100px;
+  }
+
+  font-family: $font-main;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  color: $c-white;
+  text-transform: uppercase;
+
+  background: $c-dark;
+
+  transition: background-color $transition;
+
+  &:hover {
+    background: $c-black;
+  }
+
+  &:disabled {
+    cursor: default;
+    background: $c-gray-light;
+  }
+}
