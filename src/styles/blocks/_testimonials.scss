@@ -1,0 +1,108 @@
+.testimonials {
+  overflow: hidden;
+
+  &__container {
+    @extend %container;
+
+    position: relative;
+
+    max-width: 850px;
+    padding-top: 40px;
+    padding-bottom: 40px;
+
+    text-align: center;
+
+    @include on-desktop {
+      padding-top: 50px;
+      padding-bottom: 50px;
+    }
+
+    &::before {
+      pointer-events: none;
+      content: '\201C';
+
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+
+      font-size: 280px;
+      font-weight: 700;
+      line-height: 1;
+      color: $c-main-light;
+
+      opacity: 0.5;
+
+      @include on-desktop {
+        top: -60px;
+        font-size: 420px;
+      }
+    }
+  }
+
+  &__quote {
+    position: relative;
+
+    margin: 0 0 24px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+
+    @include on-tablet {
+      font-size: 20px;
+      line-height: 30px;
+    }
+
+    @include on-desktop {
+      margin-bottom: 40px;
+      font-size: 24px;
+      line-height: 36px;
+    }
+  }
+
+  &__avatar {
+    position: relative;
+
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+
+    @include on-desktop {
+      width: 82px;
+      height: 82px;
+      margin-bottom: 24px;
+    }
+  }
+
+  &__name {
+    position: relative;
+
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+
+    @include on-desktop {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+
+  &__role {
+    position: relative;
+
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 21px;
+    color: $c-gray;
+
+    @include on-desktop {
+      font-size: 18px;
+      line-height: 27px;
+    }
+  }
+}
