@@ -1,5 +1,7 @@
 'use strict';
 
+import './form.js';
+
 const menu = document.querySelector('.menu');
 const burger = document.querySelector('.header__burger');
 const closeButton = document.querySelector('.menu__close');
