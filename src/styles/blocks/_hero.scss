@@ -1,0 +1,67 @@
+.hero {
+  &__container {
+    @extend %container;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding-top: 32px;
+    padding-bottom: 48px;
+
+    @include on-tablet {
+      padding-top: 48px;
+      padding-bottom: 64px;
+    }
+
+    @include on-desktop {
+      position: relative;
+
+      flex-direction: row;
+      align-items: center;
+
+      min-height: 603px;
+      padding: 0;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+
+    @include on-desktop {
+      max-width: 440px;
+    }
+  }
+
+  &__title {
+    margin-bottom: 16px;
+
+    @include on-desktop {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__text {
+    max-width: 280px;
+    margin: 0;
+
+    @include on-tablet {
+      max-width: 340px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+
+    @include on-desktop {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+
+      width: 700px;
+    }
+  }
+}
