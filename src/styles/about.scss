@@ -1,0 +1,121 @@
+.about {
+  margin-top: 170px;
+
+  @include on-tablet {
+    margin-top: 120px;
+    padding: 0 34px;
+  }
+
+  @include on-mobile {
+    margin-top: 110px;
+    padding: 0 20px;
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: column;
+    gap: 170px;
+
+    max-width: 1194px;
+    margin: 0 auto;
+
+    @include on-tablet {
+      gap: 120px;
+    }
+
+    @include on-mobile {
+      gap: 110px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+
+    @include on-mobile {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    &:nth-child(2) {
+      flex-direction: row-reverse;
+
+      @include on-mobile {
+        flex-direction: column;
+      }
+    }
+  }
+
+  &__image {
+    width: calc(50% - 15px);
+    object-fit: contain;
+
+    @include on-mobile {
+      width: 100%;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    margin-bottom: 30px;
+
+    font-size: 56px;
+    line-height: 70px;
+    color: #333;
+    text-transform: uppercase;
+
+    @include on-tablet {
+      margin-bottom: 30px;
+      font-size: 36px;
+      line-height: 46px;
+    }
+
+    @include on-mobile {
+      margin-bottom: 20px;
+      font-size: 30px;
+      line-height: 40px;
+    }
+  }
+
+  &__text {
+    margin-bottom: 60px;
+    font-size: 16px;
+    line-height: 24px;
+    color: #7c7c7c;
+
+    @include on-tablet {
+      margin-bottom: 30px;
+    }
+
+    @include on-mobile {
+      margin-bottom: 30px;
+      font-size: 14px;
+      line-height: 21px;
+    }
+  }
+
+  &__link {
+    display: inline-block;
+
+    padding-bottom: 5px;
+    border-bottom: 1px solid #0db2b3;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 14px;
+    color: #0db2b3;
+    text-transform: uppercase;
+
+    @include hover(transform, scale(1.05));
+
+    &:hover {
+      color: #0c797a;
+      border-color: #0c797a;
+    }
+  }
+}
