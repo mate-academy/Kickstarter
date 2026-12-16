@@ -1,7 +1,51 @@
 @import 'utils';
 @import 'fonts';
 @import 'typography';
+@import 'header';
+@import 'nav';
+@import 'benefits';
+@import 'presentation';
+@import 'about';
+@import 'testimonials';
+@import 'features';
+@import 'questions';
+@import 'footer';
+@import 'menu';
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: $c-gray;
+  margin: 0;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  color: #333;
+  background: #f7f7f7;
+
+  &:has(.menu:target) {
+    @include on-tablet {
+      overflow: hidden;
+    }
+  }
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
